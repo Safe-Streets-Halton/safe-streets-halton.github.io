@@ -1,0 +1,171 @@
+---
+layout: base-layout
+---
+
+{%- comment -%}
+  One municipality's page in the mobility plan tracker.
+  Front matter: municipality (an id in _data/mobility_plans/municipalities.yml), title, description, custom_css: mobility-plans.
+  Data: _data/mobility_plans/plans/<municipality>.yml, statuses.yml and icons.yml.
+  Works without JavaScript: areas and actions are <details>. assets/js/mobility-plans.js adds the due date view,
+  the status buttons, the tooltips and the "Late" labels.
+{%- endcomment -%}
+{%- assign mp = site.data.mobility_plans -%}
+{%- assign muni = mp.municipalities | where: "id", page.municipality | first -%}
+{%- assign plan = mp.plans[page.municipality] -%}
+{%- assign total = plan.actions | size -%}
+{%- assign undated = plan.actions | where_exp: "a", "a.due == nil" -%}
+{%- assign undated_n = undated | size -%}
+{%- assign most = undated_n -%}
+{%- for g in plan.due_periods -%}
+{%- assign n = plan.actions | where: "due", g.id | size -%}
+{%- if n > most -%}{%- assign most = n -%}{%- endif -%}
+{%- endfor -%}
+
+{% include mobility-status-sprite.html %}
+<article class="post">
+<div class="mp mp-plan">
+
+<header class="mp-stack">
+<p class="mp-back"><a href="{{ '/mobility-plans/' | relative_url }}">Mobility Plan Tracker</a></p>
+{% include mobility-buttons.html row="wide" current=page.municipality %}
+{% include mobility-buttons.html row="scroll" current=page.municipality %}
+</header>
+
+<div class="mp-overview">
+<div class="mp-top">
+<section class="mp-stack">
+<h1 class="mp-h1">{{ muni.name }}</h1>
+<div class="mp-intro">{{ plan.intro | markdownify }}</div>
+{%- if undated_n == total %}
+<p class="mp-intro">This plan lists {{ total }} actions but does not say when any of them are due.</p>
+<p class="mp-note"><strong>No timeline means we can’t say what is late.</strong> We can only show whether public records show work on each action.</p>
+{%- endif %}
+<p><strong>Last checked:</strong> {{ plan.last_checked }}</p>
+</section>
+
+<section class="mp-section" aria-labelledby="mp-glance">
+<h2 id="mp-glance" class="mp-h2">At a Glance</h2>
+{%- for g in plan.due_periods %}
+{%- assign in_group = plan.actions | where: "due", g.id %}
+{% include mobility-glance-bar.html label=g.label actions=in_group most=most %}
+{%- endfor %}
+{%- if undated_n > 0 %}
+{% include mobility-glance-bar.html label="No timeline in the plan" actions=undated most=most %}
+{%- endif %}
+<details class="mp-legend">
+<summary class="mp-btn"><svg class="mp-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>What Each Status Means</summary>
+<ul class="mp-legend-list" role="list">
+{%- for s in mp.statuses %}
+{%- assign n = plan.actions | where: "status", s.id | size %}
+<li><span class="mp-square mp-is-{{ s.id }}" aria-hidden="true"><svg class="mp-sym" focusable="false"><use href="#mp-sym-{{ s.id }}"/></svg></span><span><strong>{{ s.label }}: {{ n }}</strong><br>{{ s.definition }}</span></li>
+{%- endfor %}
+</ul>
+</details>
+</section>
+</div>
+
+<div class="mp-note mp-note-icon"><svg viewBox="64 64 512 512" aria-hidden="true" focusable="false"><path d="M320 576C461.4 576 576 461.4 576 320C576 178.6 461.4 64 320 64C178.6 64 64 178.6 64 320C64 461.4 178.6 576 320 576zM288 224C288 206.3 302.3 192 320 192C337.7 192 352 206.3 352 224C352 241.7 337.7 256 320 256C302.3 256 288 241.7 288 224zM280 288L328 288C341.3 288 352 298.7 352 312L352 400L360 400C373.3 400 384 410.7 384 424C384 437.3 373.3 448 360 448L280 448C266.7 448 256 437.3 256 424C256 410.7 266.7 400 280 400L304 400L304 336L280 336C266.7 336 256 325.3 256 312C256 298.7 266.7 288 280 288z"/></svg><p><strong>“No evidence found” does not mean not started.</strong> City staff may be working on something that has not been made public.</p></div>
+</div>
+
+<section class="mp-section mp-actions" aria-labelledby="mp-all">
+<h2 id="mp-all" class="mp-h2">All {{ total }} Actions</h2>
+<div class="mp-controls" hidden>
+{%- if plan.due_periods %}
+<div class="mp-control" role="group" aria-labelledby="mp-group-label">
+<span id="mp-group-label" class="mp-control-label">Group by:</span>
+<button type="button" class="mp-btn" data-group="area" aria-pressed="true">Area</button>
+<button type="button" class="mp-btn" data-group="due" aria-pressed="false">Due Date</button>
+</div>
+{%- endif %}
+<div class="mp-control" role="group" aria-label="Show actions by status">
+<span class="mp-control-label">Show:</span>
+<button type="button" class="mp-btn" data-filter="all" aria-pressed="true">All {{ total }}</button>
+{%- for s in mp.statuses %}
+{%- assign n = plan.actions | where: "status", s.id | size %}
+{%- if n > 0 %}
+<button type="button" class="mp-btn" data-filter="{{ s.id }}" aria-pressed="false"><span class="mp-square mp-square-sm mp-is-{{ s.id }}" aria-hidden="true"><svg class="mp-sym" focusable="false"><use href="#mp-sym-{{ s.id }}"/></svg></span>{{ s.label }} {{ n }}</button>
+{%- endif %}
+{%- endfor %}
+</div>
+<p class="mp-sr" role="status" data-count></p>
+</div>
+
+<div class="mp-areas" data-view="area">
+<p class="mp-text">Open an area to see its actions. Each square is one action<span class="mp-js-only">, with the same colours and symbols as the buttons above</span>.</p>
+{%- for area in plan.areas %}
+{%- assign in_area = plan.actions | where: "area", area.id %}
+{%- assign area_n = in_area | size %}
+{%- assign icon = mp.icons[area.icon] %}
+{%- assign working = 0 %}
+{%- assign budgeted = 0 %}
+{%- assign alt = "" %}
+{%- for s in mp.statuses %}
+{%- assign n = in_area | where: "status", s.id | size %}
+{%- if n > 0 %}
+{%- if s.sign_of_work %}{% assign working = working | plus: n %}{% endif %}
+{%- if s.id == "budgeted" %}{% assign budgeted = n %}{% endif %}
+{%- if alt != "" %}{% assign alt = alt | append: ", " %}{% endif %}
+{%- assign alt = alt | append: s.label | append: " " | append: n %}
+{%- endif %}
+{%- endfor %}
+<details class="mp-area" data-area-id="{{ area.id }}">
+<summary class="mp-summary">
+<span class="mp-area-what">
+<svg class="mp-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
+<span class="mp-area-icon" aria-hidden="true"><svg viewBox="{{ icon.viewbox }}" focusable="false"><path d="{{ icon.path }}"/></svg></span>
+<span class="mp-area-name">
+<h3 class="mp-h2">{{ area.name }}</h3>
+<span class="mp-area-progress">Signs of work on {{ working }} of {{ area_n }} actions{% if budgeted > 0 %}, and {{ budgeted }} more budgeted{% endif %}</span>
+<span class="mp-late" data-late-count hidden><svg class="mp-sym" aria-hidden="true" focusable="false"><use href="#mp-sym-late"/></svg><span></span></span>
+</span>
+</span>
+<span class="mp-squares" role="img" aria-label="{{ alt }}">
+{%- for s in mp.statuses %}
+{%- assign with_status = in_area | where: "status", s.id %}
+{%- assign n = with_status | size %}
+{%- for a in with_status %}
+<span class="mp-square mp-is-{{ s.id }}" data-tip="{{ s.label }}: {{ n }} of {{ area_n }} actions"><svg class="mp-sym" focusable="false"><use href="#mp-sym-{{ s.id }}"/></svg></span>
+{%- endfor %}
+{%- endfor %}
+</span>
+</summary>
+<div class="mp-area-body">
+<ul class="mp-list" role="list">
+{%- for a in plan.actions %}
+{%- if a.area == area.id %}
+{% include mobility-action.html action=a plan=plan muni=muni number=forloop.index %}
+{%- endif %}
+{%- endfor %}
+</ul>
+</div>
+</details>
+{%- endfor %}
+</div>
+
+{%- if plan.due_periods %}
+<div class="mp-dues" data-view="due" hidden>
+{%- for g in plan.due_periods %}
+<section class="mp-stack" data-due-id="{{ g.id }}">
+<h3 class="mp-h2">{{ g.heading }}</h3>
+<ul class="mp-list" role="list"></ul>
+</section>
+{%- endfor %}
+{%- if undated_n > 0 %}
+<section class="mp-stack" data-due-id="none">
+<h3 class="mp-h2">No Timeline in the Plan</h3>
+<ul class="mp-list" role="list"></ul>
+</section>
+{%- endif %}
+</div>
+{%- endif %}
+</section>
+
+<section class="mp-missed" aria-labelledby="mp-missed">
+<h2 id="mp-missed" class="mp-h2">Did We Miss Something?</h2>
+<p class="mp-text">If you have seen a public report, budget or council decision that is not listed here, send it to <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
+</section>
+
+{{ content }}
+</div>
+</article>
+<script src="{{ '/assets/js/mobility-plans.js' | relative_url }}" defer></script>

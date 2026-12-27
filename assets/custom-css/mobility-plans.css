@@ -1,0 +1,841 @@
+/*
+  Mobility plan tracker: /mobility-plans/ and each municipality's page (layout: mobility-plan).
+  The pages sit inside .post, so they have the same width and side spacing as the articles.
+  Units: rem for type, spacing and sizes; em for container queries; px only for borders, radii and the tap-target floor.
+*/
+.mp {
+  --mp-green: #447a38;
+  --mp-green-dark: #2f5626;
+  --mp-green-light: #e1fbda;
+  --mp-line: rgba(0, 0, 0, 0.2);
+  --mp-hairline: rgba(0, 0, 0, 0.1);
+  --mp-page-gutter: 0.5rem; /* the side padding of .post */
+  --mp-pad: clamp(0.75rem, 4cqi, 1.5rem);
+  container: mp / inline-size;
+  width: 100%;
+  min-width: 0;
+  max-width: 75rem;
+  font-family: "Roboto Flex", sans-serif;
+  font-size: 1rem;
+  line-height: 1.75;
+  font-weight: 300;
+  color: #000000;
+  overflow-wrap: break-word;
+}
+.mp-start,
+.mp-plan {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+.mp [hidden] {
+  display: none !important;
+}
+.mp :is(h1, h2, h3, h4, h5, p, ul) {
+  margin: 0;
+}
+.mp ul {
+  padding: 0;
+  list-style: none;
+}
+.mp :is(p, li) {
+  line-height: inherit;
+}
+.mp strong {
+  font-weight: 500;
+}
+.mp img {
+  max-width: none;
+}
+.mp svg {
+  display: block;
+  flex: none;
+}
+.mp a {
+  color: var(--mp-green);
+  text-decoration: underline;
+}
+.mp a:hover {
+  color: var(--mp-green-dark);
+}
+.mp :is(a, button, summary):focus-visible {
+  outline: 2px solid var(--mp-green);
+  outline-offset: 2px;
+}
+.mp button {
+  font-family: inherit;
+  color: #000000;
+  cursor: pointer;
+}
+.mp summary {
+  cursor: pointer;
+  list-style: none;
+}
+.mp summary::-webkit-details-marker {
+  display: none;
+}
+.mp-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.mp-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* Type */
+.mp .mp-h1 {
+  font-size: clamp(2.25rem, 9cqi, 4rem);
+  line-height: 1.25;
+  font-weight: 500;
+}
+.mp .mp-h2 {
+  font-size: 1.5rem;
+  line-height: 1.167;
+  font-weight: 500;
+}
+.mp .mp-h3 {
+  font-size: 1.25rem;
+  line-height: 1.15;
+  font-weight: 500;
+}
+.mp .mp-h5 {
+  font-size: 1rem;
+  line-height: 1.5;
+  font-weight: 500;
+}
+.mp .mp-lead {
+  max-width: 40rem;
+  font-size: 1.5rem;
+  line-height: 1.333;
+  font-weight: 400;
+}
+.mp-text,
+.mp-intro {
+  max-width: 72ch;
+}
+
+/* Spacing */
+.mp-stack {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.mp-section {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.mp-overview {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+.mp-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: start;
+}
+.mp-missed {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.mp-note {
+  max-width: 72ch;
+  box-sizing: border-box;
+  padding: 1rem 1.25rem;
+  background: var(--mp-green-light);
+  border-radius: 4px;
+}
+.mp-note-icon {
+  max-width: none;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+.mp-note-icon svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: var(--mp-green);
+}
+.mp-note-icon p {
+  min-width: 0;
+}
+
+/* Municipality buttons */
+.mp .mp-back {
+  font-size: 1.25rem;
+  line-height: 1.15;
+  font-weight: 500;
+}
+.mp-back a {
+  display: inline-block;
+  padding: 0.6875rem 0;
+}
+.mp .mp-muni {
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  min-height: 4.25rem;
+  border-radius: 5px;
+  background: var(--mp-green);
+  color: #ffffff;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+}
+.mp a.mp-muni:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+.mp-muni img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right top;
+}
+.mp-muni-name {
+  position: relative;
+  box-sizing: border-box;
+  max-width: 50%;
+  padding: 0.375rem 0 0.375rem 0.875rem;
+  font-size: 1rem;
+  line-height: 1.1;
+  font-weight: 600;
+}
+.mp-muni[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 4px solid #000000;
+  border-radius: 5px;
+}
+.mp .mp-muni-off,
+.mp-choice-off {
+  justify-content: center;
+  cursor: not-allowed;
+}
+/* The fade over a banner that isn't ready */
+.mp-muni-off::before,
+.mp-choice-off::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.55);
+}
+.mp-off-text {
+  position: relative;
+  z-index: 2;
+  box-sizing: border-box;
+  padding: 0.375rem 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  align-items: center;
+  text-align: center;
+  color: #000000;
+}
+.mp-off-name {
+  font-size: 0.875rem;
+  line-height: 1.2;
+  font-weight: 500;
+}
+.mp-off-note {
+  font-size: 1.25rem;
+  line-height: 1.15;
+  font-weight: 700;
+}
+
+.mp-munis-wide {
+  display: none;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+/* One row that scrolls sideways, out to the edges of the screen. --n is how many whole buttons fit; the next one peeks in. */
+.mp-munis-scroll {
+  --n: 2;
+  display: flex;
+  gap: 0.5rem;
+  margin: -0.375rem calc(-1 * var(--mp-page-gutter));
+  padding: 0.375rem var(--mp-page-gutter);
+  scroll-padding: 0 var(--mp-page-gutter);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+}
+.mp-munis-scroll:focus-visible {
+  outline: 2px solid var(--mp-green);
+  outline-offset: -2px;
+}
+.mp .mp-munis-scroll .mp-muni {
+  flex: none;
+  width: max(7.75rem, calc((100cqi - var(--n) * 0.5rem) / (var(--n) + 0.35)));
+}
+.mp-munis-scroll .mp-muni-name {
+  max-width: 70%;
+}
+.mp-munis-scroll :is(.mp-off-name, .mp-off-note) {
+  white-space: nowrap;
+}
+@container mp (max-width: 38.99em) {
+  .mp .mp-munis-scroll .mp-muni {
+    min-height: 3rem;
+  }
+  .mp-munis-scroll .mp-muni[aria-current="page"]::after {
+    border-width: 3px;
+  }
+  .mp-munis-scroll .mp-muni-name {
+    padding: 0.25rem 0 0.25rem 0.625rem;
+    font-size: 0.9375rem;
+  }
+  .mp-munis-scroll .mp-off-text {
+    padding: 0.25rem 0.375rem;
+  }
+  .mp-munis-scroll .mp-off-name {
+    font-size: 0.8125rem;
+  }
+  .mp-munis-scroll .mp-off-note {
+    font-size: 1.0625rem;
+  }
+}
+@container mp (min-width: 29em) {
+  .mp-munis-scroll {
+    --n: 3;
+  }
+}
+@container mp (min-width: 51em) {
+  .mp-munis-scroll {
+    --n: 4;
+  }
+}
+@container mp (min-width: 59em) {
+  .mp-top {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 3rem;
+  }
+}
+@container mp (min-width: 66em) {
+  .mp-munis-scroll {
+    display: none;
+  }
+  .mp-munis-wide {
+    display: grid;
+  }
+}
+
+/* Start page */
+.mp-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.mp .mp-choice {
+  display: block;
+  overflow: hidden;
+  box-sizing: border-box;
+  border: 2px solid var(--mp-green);
+  border-radius: 5px;
+  color: #000000;
+  text-decoration: none;
+}
+.mp a.mp-choice:hover {
+  background: var(--mp-green-light);
+  color: #000000;
+}
+.mp-choice-banner,
+.mp-choice-off {
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  background: var(--mp-green);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+}
+.mp-choice-banner {
+  min-height: 5.5rem;
+}
+.mp-choice-off {
+  min-height: 5rem;
+  border-radius: 5px;
+}
+.mp-choice-banner img,
+.mp-choice-off img {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: auto;
+}
+.mp-choice-name {
+  position: relative;
+  padding: 0.5rem clamp(1rem, 4cqi, 1.5rem);
+  font-size: 1.5rem;
+  line-height: 1.167;
+  font-weight: 600;
+}
+.mp-choice-text {
+  box-sizing: border-box;
+  padding: 0.75rem clamp(1rem, 4cqi, 1.5rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+}
+.mp-choice-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 500;
+  color: var(--mp-green);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.mp-choice-go svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.mp-how {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(17.5rem, 100%), 1fr));
+  gap: 1.5rem 2rem;
+}
+.mp-how-item {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+.mp-how-item svg {
+  width: 2.5rem;
+  height: 2.5rem;
+  fill: var(--mp-green);
+}
+.mp .mp-how-text {
+  margin-top: 0.5rem;
+  line-height: 1.5;
+}
+
+/* Statuses: colour, symbol colour and border */
+.mp-is-done {
+  background: #6ca464;
+  color: #000000;
+  border: 1px solid #000000;
+}
+.mp-is-under-way {
+  background: #2468bd;
+  color: #ffffff;
+  border: 1px solid #2468bd;
+}
+.mp-is-partly-done {
+  background: #f7c244;
+  color: #000000;
+  border: 1px solid #000000;
+}
+.mp-is-ongoing {
+  background: #c583c0;
+  color: #000000;
+  border: 1px solid #000000;
+}
+.mp-is-budgeted {
+  background: #b4dcf3;
+  color: #000000;
+  border: 1px solid #000000;
+}
+.mp-is-not-funded {
+  background: #b8481a;
+  color: #ffffff;
+  border: 1px solid #b8481a;
+}
+.mp-is-no-evidence {
+  background: #ffffff;
+  color: #000000;
+  border: 2px dashed #000000;
+}
+.mp-sym {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+.mp-square {
+  width: 1.75rem;
+  height: 1.75rem;
+  flex: none;
+  box-sizing: border-box;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.mp-square .mp-sym {
+  width: 1rem;
+  height: 1rem;
+}
+.mp-square-sm {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+.mp-square-sm .mp-sym {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+.mp-chev {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: #000000;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+details[open] > summary .mp-chev {
+  transform: rotate(180deg);
+}
+
+/* At a Glance */
+.mp-bar-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.mp .mp-bar-label {
+  line-height: 1.5;
+}
+.mp-bar {
+  display: flex;
+  gap: 2px;
+}
+.mp .mp-bar-part {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 3.5rem;
+  box-sizing: border-box;
+  padding: 0;
+  border-radius: 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  line-height: 1.25;
+  font-weight: 500;
+  cursor: help;
+}
+.mp .mp-bar-part:is(.mp-is-under-way, .mp-is-not-funded) {
+  color: #ffffff;
+}
+.mp-legend[open] {
+  display: flex;
+  flex-direction: column;
+}
+.mp .mp-legend-list {
+  margin-top: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(17.5rem, 100%), 1fr));
+  gap: 1rem 2rem;
+}
+.mp .mp-legend-list li {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  line-height: 1.5;
+}
+
+/* Tooltip: assets/js/mobility-plans.js puts one at the end of <body> and moves it to whatever it describes. */
+.mp-tip {
+  position: fixed;
+  inset: auto;
+  z-index: 10;
+  width: max-content;
+  max-width: min(16rem, calc(100vw - 1rem));
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0.375rem 0.625rem;
+  border: 2px solid #000000;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #000000;
+  font-family: "Roboto Flex", sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  font-weight: 500;
+}
+
+/* Buttons */
+.mp-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.mp-control {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+.mp-control-label {
+  margin-right: 0.5rem;
+  font-weight: 500;
+}
+.mp .mp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-radius: 5px;
+  background: var(--mp-green-light);
+  font-size: 0.875rem;
+  line-height: 1.2857;
+  font-weight: 500;
+}
+.mp .mp-btn[aria-pressed="true"] {
+  background: var(--mp-green);
+  color: #ffffff;
+}
+.mp .mp-legend > summary {
+  align-self: flex-start;
+  font-size: 1rem;
+}
+
+/* Areas and actions */
+.mp-areas {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.mp-areas > .mp-text {
+  margin-bottom: 0.5rem;
+}
+.mp:not(.has-js) .mp-js-only {
+  display: none;
+}
+.mp-dues {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.mp-area,
+.mp-item {
+  border: 1px solid var(--mp-line);
+  border-radius: 4px;
+  background: #ffffff;
+}
+.mp .mp-item {
+  line-height: 1.75;
+}
+.mp-summary {
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 1rem var(--mp-pad);
+  border-radius: 3px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+details[open] > .mp-summary {
+  background: var(--mp-green-light);
+}
+.mp-area-what {
+  flex: 1 1 20rem;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.mp-area-icon {
+  width: 3rem;
+  height: 3rem;
+  flex: none;
+  border-radius: 4px;
+  background: var(--mp-green);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.mp-area-icon svg {
+  width: 2rem;
+  height: 1.75rem;
+  overflow: visible;
+  fill: #ffffff;
+}
+.mp-area-name {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.mp-area-progress {
+  line-height: 1.4;
+  font-weight: 400;
+}
+.mp-squares {
+  flex: 0 0 13.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+.mp-area-body {
+  border-top: 1px solid var(--mp-hairline);
+  padding: 1rem clamp(0.5rem, 2cqi, 1.5rem) 1.5rem;
+}
+.mp-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.mp-action-what {
+  flex: 1 1 16rem;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.mp-action-icon {
+  width: 1.75rem;
+  height: 1.5rem;
+  overflow: visible;
+  fill: currentColor;
+}
+.mp-action-name {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+.mp .mp-action-title {
+  font-size: 1.25rem;
+  line-height: 1.25;
+  font-weight: 500;
+}
+.mp-action-due {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+/* The due date view has the date in its headings */
+.mp-dues .mp-due-text {
+  display: none;
+}
+.mp-dues .mp-action-due:not(:has(.mp-late:not([hidden]))) {
+  display: none;
+}
+.mp-late {
+  align-self: flex-start;
+  flex: none;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.125rem 0.625rem;
+  border: 2px solid #000000;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #000000;
+  font-size: 0.875rem;
+  line-height: 1.25;
+  font-weight: 600;
+}
+.mp-action-status {
+  flex: 0 1 20rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  line-height: 1.25;
+  font-weight: 400;
+}
+.mp-status-label {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* Stage bar: one rounded box around square stages, with single lines between them */
+.mp-stage {
+  flex: 0 0 8.5rem;
+  height: 1.5rem;
+  box-sizing: border-box;
+  display: flex;
+  overflow: hidden;
+  border: 1px solid #000000;
+  border-radius: 4px;
+  background: #ffffff;
+}
+.mp-stage-no-evidence {
+  border: 2px dashed #000000;
+}
+.mp-cell {
+  flex: 1 1 0;
+  min-width: 0;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+}
+.mp-cell + .mp-cell {
+  border-left: 1px solid #000000;
+}
+
+.mp-action-body {
+  border-top: 1px solid var(--mp-hairline);
+  padding: 1.5rem var(--mp-pad);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.mp-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(13.75rem, 100%), 1fr));
+  gap: 1rem 2rem;
+}
+.mp .mp-facts p {
+  line-height: 1.5;
+}
+.mp .mp-late-text {
+  margin-top: 0.25rem;
+}
+.mp :is(.mp-positions, .mp-sources) {
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+.mp .mp-positions {
+  margin: 0.5rem 0;
+}
+.mp-positions li {
+  font-weight: 500;
+}
+.mp :is(.mp-sources a, .mp-tell) {
+  display: inline-block;
+  padding: 0.5rem 0;
+}
+.mp .mp-plan-name {
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}

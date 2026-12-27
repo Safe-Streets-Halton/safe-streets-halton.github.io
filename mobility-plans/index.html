@@ -1,0 +1,50 @@
+---
+title: Mobility Plan Tracker
+description: Halton’s municipalities made promises in their transportation plans. We check public records to see how each one is coming along.
+layout: base-layout
+permalink: /mobility-plans/
+custom_css:
+- mobility-plans
+---
+
+{%- comment -%}
+  Start page for the mobility plan tracker: pick a municipality.
+  Data: _data/mobility_plans/municipalities.yml, plus plans/<id>.yml for the number of actions.
+{%- endcomment -%}
+{%- assign mp = site.data.mobility_plans -%}
+<div class="post">
+<div class="mp mp-start">
+<header class="mp-stack">
+<h1 class="mp-h1">Mobility Plan Tracker</h1>
+<p class="mp-lead">Halton’s municipalities made promises in their transportation plans. We check public records to see how each one is coming along.</p>
+</header>
+<section class="mp-stack" aria-labelledby="mp-choose">
+<h2 id="mp-choose" class="mp-h2">Choose Your Municipality</h2>
+<ul class="mp-choices" role="list">
+{%- for m in mp.municipalities %}
+{%- if m.ready %}
+{%- assign plan = mp.plans[m.id] %}
+<li><a class="mp-choice" href="{{ '/mobility-plans/' | append: m.id | append: '/' | relative_url }}">
+<span class="mp-choice-banner"><img src="{{ '/assets/mobility-plans/' | append: m.banner | relative_url }}" alt="" width="1280" height="375"><span class="mp-choice-name">{{ m.name }}</span></span>
+<span class="mp-choice-text"><span>{{ m.plan }}</span>
+<span class="mp-choice-go">See All {{ plan.actions | size }} Actions<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></span></span>
+</a></li>
+{%- endif %}
+{%- endfor %}
+{%- for m in mp.municipalities %}
+{%- unless m.ready %}
+<li><span role="link" aria-disabled="true" class="mp-choice-off"><img src="{{ '/assets/mobility-plans/' | append: m.banner | relative_url }}" alt="" width="1280" height="375"><span class="mp-off-text"><span class="mp-off-name">{{ m.name }}</span> <span class="mp-off-note">Not ready yet</span></span></span></li>
+{%- endunless %}
+{%- endfor %}
+</ul>
+</section>
+<section class="mp-section" aria-labelledby="mp-how">
+<h2 id="mp-how" class="mp-h2">How It Works</h2>
+<div class="mp-how">
+<div class="mp-how-item"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 2h9l5 5v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z"/><path d="M7 11h9M7 14.5h9M7 18h6" stroke="#fff" stroke-width="1.6" fill="none"/></svg><div><h3 class="mp-h3">We Read the Plan</h3><p class="mp-how-text">Every action the municipality promised gets its own entry.</p></div></div>
+<div class="mp-how-item"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M10 2a8 8 0 1 0 4.9 14.3l5 5 1.9-1.9-5-5A8 8 0 0 0 10 2zm0 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10z"/></svg><div><h3 class="mp-h3">We Look for Proof</h3><p class="mp-how-text">We search budgets, council decisions and city project pages.</p></div></div>
+<div class="mp-how-item"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.4l3 3 6-6.4" stroke="#fff" stroke-width="2.2" fill="none"/></svg><div><h3 class="mp-h3">We Show What We Found</h3><p class="mp-how-text">Each entry has a status, the reason for it, and the date we last checked.</p></div></div>
+</div>
+</section>
+</div>
+</div>

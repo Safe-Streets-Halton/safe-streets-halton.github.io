@@ -1,0 +1,20 @@
+{%- comment -%}
+  One row of municipality buttons. Parameters: current (the open municipality's id) and row.
+  row "wide" shows all of them side by side, in the order of municipalities.yml.
+  row "scroll" scrolls sideways, with the open municipality first.
+  CSS shows one row at a time, so the order on screen always matches the order for keyboards and screen readers.
+{%- endcomment -%}
+{%- assign mb_all = site.data.mobility_plans.municipalities -%}
+{%- if include.row == "scroll" -%}
+{%- assign mb_first = mb_all | where: "id", include.current -%}
+{%- assign mb_all = mb_first | concat: mb_all | uniq -%}
+{%- endif -%}
+<nav class="mp-munis mp-munis-{{ include.row }}" aria-label="Choose a municipality"{% if include.row == "scroll" %} tabindex="0"{% endif %}>
+{%- for m in mb_all %}
+{%- if m.ready %}
+<a class="mp-muni"{% if m.id == include.current %} aria-current="page"{% endif %} href="{{ '/mobility-plans/' | append: m.id | append: '/' | relative_url }}"><img src="{{ '/assets/mobility-plans/' | append: m.banner | relative_url }}" alt="" width="1280" height="375"><span class="mp-muni-name">{{ m.name }}</span></a>
+{%- else %}
+<span role="link" aria-disabled="true" class="mp-muni mp-muni-off"><img src="{{ '/assets/mobility-plans/' | append: m.banner | relative_url }}" alt="" width="1280" height="375"><span class="mp-off-text"><span class="mp-off-name">{{ m.name }}</span> <span class="mp-off-note">Not ready yet</span></span></span>
+{%- endif %}
+{%- endfor %}
+</nav>
