@@ -1,5 +1,5 @@
 {%- comment -%}
-  One action. Parameters: action, plan, muni (from _data/mobility_plans/) and number (its place in the plan's list).
+  One action. Parameters: action, plan and muni (from _data/mobility_plans/).
   The "Late" label is always in the page but hidden. The script shows it when data-late-from has passed.
 {%- endcomment -%}
 {%- assign act = include.action -%}
@@ -7,7 +7,7 @@
 {%- assign a_icon = site.data.mobility_plans.icons[act.icon] | default: site.data.mobility_plans.icons[act.id] -%}
 {%- assign a_due = nil -%}
 {%- if act.due -%}{%- assign a_due = include.plan.due_periods | where: "id", act.due | first -%}{%- endif -%}
-<li class="mp-item" data-n="{{ include.number }}" data-status="{{ act.status }}" data-area="{{ act.area }}" data-due="{{ act.due | default: 'none' }}"{% if a_due.late_from and a_status.never_late != true %} data-late-from="{{ a_due.late_from }}"{% endif %}>
+<li class="mp-item" data-status="{{ act.status }}"{% if a_due.late_from and a_status.never_late != true %} data-late-from="{{ a_due.late_from }}"{% endif %}>
 <details id="{{ act.id }}" class="mp-action">
 <summary class="mp-summary">
 <span class="mp-action-what">
@@ -17,7 +17,7 @@
 {%- endif %}
 <span class="mp-action-name">
 <h4 class="mp-action-title">{{ act.title }}</h4>
-<span class="mp-action-due"><span class="mp-due-text">{{ a_due.label | default: "No timeline in the plan" }}</span><span class="mp-late" data-late hidden><svg class="mp-sym" aria-hidden="true" focusable="false"><use href="#mp-sym-late"/></svg>Late</span></span>
+<span class="mp-action-due">{{ a_due.label | default: "No timeline in the plan" }}<span class="mp-late" data-late hidden><svg class="mp-sym" aria-hidden="true" focusable="false"><use href="#mp-sym-late"/></svg>Late</span></span>
 </span>
 </span>
 <span class="mp-action-status">

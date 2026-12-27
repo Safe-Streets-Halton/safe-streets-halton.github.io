@@ -6,8 +6,8 @@ layout: base-layout
   One municipality's page in the mobility plan tracker.
   Front matter: municipality (an id in _data/mobility_plans/municipalities.yml), title, description, custom_css: mobility-plans.
   Data: _data/mobility_plans/plans/<municipality>.yml, statuses.yml and icons.yml.
-  Works without JavaScript: areas and actions are <details>. assets/js/mobility-plans.js adds the due date view,
-  the status buttons, the tooltips and the "Late" labels.
+  Works without JavaScript: areas and actions are <details>. assets/js/mobility-plans.js adds the status buttons,
+  the tooltips and the "Late" labels.
 {%- endcomment -%}
 {%- assign mp = site.data.mobility_plans -%}
 {%- assign muni = mp.municipalities | where: "id", page.municipality | first -%}
@@ -70,13 +70,6 @@ layout: base-layout
 <section class="mp-section mp-actions" aria-labelledby="mp-all">
 <h2 id="mp-all" class="mp-h2">All {{ total }} Actions</h2>
 <div class="mp-controls" hidden>
-{%- if plan.due_periods %}
-<div class="mp-control" role="group" aria-labelledby="mp-group-label">
-<span id="mp-group-label" class="mp-control-label">Group by:</span>
-<button type="button" class="mp-btn" data-group="area" aria-pressed="true">Area</button>
-<button type="button" class="mp-btn" data-group="due" aria-pressed="false">Due Date</button>
-</div>
-{%- endif %}
 <div class="mp-control" role="group" aria-label="Show actions by status">
 <span class="mp-control-label">Show:</span>
 <button type="button" class="mp-btn" data-filter="all" aria-pressed="true">All {{ total }}</button>
@@ -90,7 +83,7 @@ layout: base-layout
 <p class="mp-sr" role="status" data-count></p>
 </div>
 
-<div class="mp-areas" data-view="area">
+<div class="mp-areas">
 <p class="mp-text">Open an area to see its actions. Each square is one action<span class="mp-js-only">, with the same colours and symbols as the buttons above</span>.</p>
 {%- for area in plan.areas %}
 {%- assign in_area = plan.actions | where: "area", area.id %}
@@ -108,7 +101,7 @@ layout: base-layout
 {%- assign alt = alt | append: s.label | append: " " | append: n %}
 {%- endif %}
 {%- endfor %}
-<details class="mp-area" data-area-id="{{ area.id }}">
+<details class="mp-area">
 <summary class="mp-summary">
 <span class="mp-area-what">
 <svg class="mp-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
@@ -133,7 +126,7 @@ layout: base-layout
 <ul class="mp-list" role="list">
 {%- for a in plan.actions %}
 {%- if a.area == area.id %}
-{% include mobility-action.html action=a plan=plan muni=muni number=forloop.index %}
+{% include mobility-action.html action=a plan=plan muni=muni %}
 {%- endif %}
 {%- endfor %}
 </ul>
@@ -141,23 +134,6 @@ layout: base-layout
 </details>
 {%- endfor %}
 </div>
-
-{%- if plan.due_periods %}
-<div class="mp-dues" data-view="due" hidden>
-{%- for g in plan.due_periods %}
-<section class="mp-stack" data-due-id="{{ g.id }}">
-<h3 class="mp-h2">{{ g.heading }}</h3>
-<ul class="mp-list" role="list"></ul>
-</section>
-{%- endfor %}
-{%- if undated_n > 0 %}
-<section class="mp-stack" data-due-id="none">
-<h3 class="mp-h2">No Timeline in the Plan</h3>
-<ul class="mp-list" role="list"></ul>
-</section>
-{%- endif %}
-</div>
-{%- endif %}
 </section>
 
 <section class="mp-missed" aria-labelledby="mp-missed">

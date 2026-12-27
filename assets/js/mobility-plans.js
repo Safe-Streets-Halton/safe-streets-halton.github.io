@@ -2,7 +2,7 @@
   Progressive enhancement for a municipality's page in the mobility plan tracker (layout: mobility-plan).
   Without this file every action is still there, grouped by area. With it:
     1. "Late" labels appear once an unfinished action's due period has ended, going by today's date.
-    2. The buttons group the actions by due date and show one status at a time.
+    2. The buttons show one status at a time.
     3. The status bars and squares have tooltips.
 */
 (function () {
@@ -13,9 +13,8 @@
   root.classList.add("has-js");
 
   const all = (selector, parent = root) => Array.from(parent.querySelectorAll(selector));
-  const items = all(".mp-item").sort((a, b) => a.dataset.n - b.dataset.n);
+  const items = all(".mp-item");
   const areas = all(".mp-area");
-  const dues = all("[data-due-id]");
 
   /* 1. Late labels. The date comes from the plan's due_periods in _data/mobility_plans/plans/. */
   const isLate = (item) => Boolean(item.dataset.lateFrom) && Date.now() >= Date.parse(item.dataset.lateFrom);
@@ -29,40 +28,21 @@
     label.querySelector("span").textContent = count + " late";
   });
 
-  /* 2. Grouping and filtering. Each action is in the page once and moves between the two views. */
-  let group = "area";
-  let filter = "all";
+  /* 2. The status buttons. Picking a status opens the areas that have it. "All" closes them again. */
+  const filters = all("[data-filter]");
   const count = root.querySelector("[data-count]");
-
-  function update() {
-    all("[data-view]").forEach((view) => { view.hidden = view.dataset.view !== group; });
-    all("[data-group]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.group === group));
-    all("[data-filter]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.filter === filter));
-
-    items.forEach((item) => {
-      item.hidden = filter !== "all" && item.dataset.status !== filter;
-      const home = group === "area"
-        ? areas.find((area) => area.dataset.areaId === item.dataset.area)
-        : dues.find((due) => due.dataset.dueId === item.dataset.due);
-      home.querySelector(".mp-list").append(item);
+  filters.forEach((button) => {
+    button.addEventListener("click", () => {
+      const status = button.dataset.filter;
+      const showAll = status === "all";
+      filters.forEach((b) => b.setAttribute("aria-pressed", b === button));
+      items.forEach((item) => { item.hidden = !showAll && item.dataset.status !== status; });
+      areas.forEach((area) => {
+        area.hidden = !area.querySelector(".mp-item:not([hidden])");
+        area.open = !showAll;
+      });
+      count.textContent = "Showing " + items.filter((item) => !item.hidden).length + " of " + items.length + " actions";
     });
-    areas.concat(dues).forEach((section) => {
-      section.hidden = !section.querySelector(".mp-item:not([hidden])");
-    });
-  }
-
-  root.addEventListener("click", (event) => {
-    const button = event.target.closest("[data-group], [data-filter]");
-    if (!button) return;
-    if (button.dataset.group) {
-      group = button.dataset.group;
-    } else {
-      filter = button.dataset.filter;
-      // Picking a status opens the areas that have it. "All" closes them again.
-      areas.forEach((area) => { area.open = filter !== "all"; });
-    }
-    update();
-    count.textContent = "Showing " + items.filter((item) => !item.hidden).length + " of " + items.length + " actions";
   });
   root.querySelector(".mp-controls").hidden = false;
 

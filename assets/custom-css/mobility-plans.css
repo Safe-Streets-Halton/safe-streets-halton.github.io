@@ -631,11 +631,6 @@ details[open] > summary .mp-chev {
 .mp:not(.has-js) .mp-js-only {
   display: none;
 }
-.mp-dues {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
 .mp-area,
 .mp-item {
   border: 1px solid var(--mp-line);
@@ -738,13 +733,6 @@ details[open] > .mp-summary {
   gap: 0.25rem 0.75rem;
   font-size: 0.875rem;
   line-height: 1.4;
-}
-/* The due date view has the date in its headings */
-.mp-dues .mp-due-text {
-  display: none;
-}
-.mp-dues .mp-action-due:not(:has(.mp-late:not([hidden]))) {
-  display: none;
 }
 .mp-late {
   align-self: flex-start;

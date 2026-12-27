@@ -13,12 +13,10 @@ last_checked: December 23, 2026
 due_periods:
   - id: by-2028
     label: Due by late 2028
-    heading: Due by Late 2028
     due: By late 2028
     late_from: '2029-01-01T00:00:00-05:00'
   - id: 2029-to-2033
     label: Due 2029 to 2033
-    heading: Due 2029 to 2033
     due: 2029 to 2033
     late_from: '2034-01-01T00:00:00-05:00'
 areas:
