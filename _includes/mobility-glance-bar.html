@@ -1,0 +1,17 @@
+{%- comment -%}
+  One "At a Glance" bar. Parameters: label, actions (the actions it counts) and most (the longest bar's count).
+  Each part is a button so that a tap or the keyboard can open its tooltip (assets/js/mobility-plans.js).
+{%- endcomment -%}
+{%- assign gb_total = include.actions | size -%}
+<div class="mp-bar-group">
+<p class="mp-bar-label"><strong>{{ include.label }}</strong> ({{ gb_total }} actions)</p>
+<div class="mp-bar" role="group" aria-label="{{ include.label }}" style="width: {{ gb_total | times: 100.0 | divided_by: include.most | round: 3 }}%">
+{%- for s in site.data.mobility_plans.statuses %}
+{%- assign gb_n = include.actions | where: "status", s.id | size %}
+{%- if gb_n > 0 %}
+{%- capture gb_tip %}{{ s.label }}: {{ gb_n }} of {{ gb_total }} actions{% endcapture %}
+<button type="button" class="mp-bar-part mp-is-{{ s.id }}" style="flex-grow: {{ gb_n }}" aria-label="{{ gb_tip }}" data-tip="{{ gb_tip }}"><svg class="mp-sym" aria-hidden="true" focusable="false"><use href="#mp-sym-{{ s.id }}"/></svg>{{ gb_n }}</button>
+{%- endif %}
+{%- endfor %}
+</div>
+</div>

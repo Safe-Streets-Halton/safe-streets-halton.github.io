@@ -1,0 +1,31 @@
+# The municipality buttons and the list on /mobility-plans/.
+#
+# ready         false shows "Not ready yet" and no link. Set it to true once the municipality has a page and a file in plans/.
+# plan          One line about the plan, shown on the start page once ready is true.
+# The order here is the order of the buttons on a wide screen. The start page lists the ready ones first.
+
+- id: halton-region
+  name: Halton Region
+  banner: halton-region.webp
+  ready: false
+
+- id: burlington
+  name: Burlington
+  banner: burlington.webp
+  ready: true
+  plan: Integrated Mobility Plan, approved November 2023
+
+- id: halton-hills
+  name: Halton Hills
+  banner: halton-hills.webp
+  ready: false
+
+- id: milton
+  name: Milton
+  banner: milton.webp
+  ready: false
+
+- id: oakville
+  name: Oakville
+  banner: oakville.webp
+  ready: false

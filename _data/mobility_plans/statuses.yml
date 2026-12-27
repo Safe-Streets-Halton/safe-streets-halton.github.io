@@ -1,0 +1,59 @@
+# The statuses an action can have, in the order the page shows them. Colours are in assets/custom-css/mobility-plans.css.
+#
+# stage         How far the status fills the four-part stage bar. Leave it out for a status that isn't a step.
+# bar_label     What a screen reader says for the bar when there is no stage.
+# solid         true draws the bar as one solid block.
+# sign_of_work  true counts the action in "Signs of work on N of M actions".
+# never_late    true means the action never gets a "Late" label.
+# line, fill    The symbol, drawn on a 16 by 16 grid: outline and filled parts.
+
+- id: done
+  label: Done
+  definition: Finished, with a public record.
+  stage: 4
+  sign_of_work: true
+  never_late: true
+  line: M3 8.5l3.5 3.5L13 4.5
+
+- id: under-way
+  label: Under way
+  definition: We found public signs that work has started.
+  stage: 2
+  sign_of_work: true
+  line: M2.5 8h10.5M8.5 3.5L13 8l-4.5 4.5
+
+- id: partly-done
+  label: Partly done
+  definition: Part of the promise is finished.
+  stage: 3
+  sign_of_work: true
+  line: M8 2a6 6 0 1 1 0 12a6 6 0 1 1 0-12z
+  fill: M8 2a6 6 0 0 1 0 12z
+
+- id: ongoing
+  label: Ongoing practice
+  definition: Related work continues, but we did not find the promised plan.
+  bar_label: No stage
+  solid: true
+  sign_of_work: true
+  never_late: true
+  line: M13 8a5 5 0 1 1-1.8-3.8M11.7 1.5v3h-3
+
+- id: budgeted
+  label: Budgeted
+  definition: Money or staff time is set aside in a budget, but we found no sign of work yet.
+  stage: 1
+  line: M11 4.8C10.4 3.9 9.3 3.4 8 3.4c-1.7 0-3 .9-3 2.2 0 3 6.2 1.6 6.2 4.7 0 1.4-1.4 2.3-3.2 2.3-1.5 0-2.7-.6-3.3-1.6M8 1.8v12.4
+
+- id: not-funded
+  label: Not funded yet
+  definition: The City has given a target date, but the money or staff is not in place.
+  bar_label: Before stage 1
+  solid: true
+  line: M2.5 4h11v9.5h-11zM2.5 7.2h11M5.5 2v3M10.5 2v3
+
+- id: no-evidence
+  label: No evidence found
+  definition: We looked and found nothing public.
+  bar_label: Stage not known
+  line: M5.5 6a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.1.9-1.1 1.8M8 13v.1

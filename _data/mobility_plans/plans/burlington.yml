@@ -1,0 +1,368 @@
+# Burlington's Integrated Mobility Plan, for /mobility-plans/burlington/.
+# To add a municipality: copy this file, copy mobility-plans/burlington.md, then set ready: true in municipalities.yml.
+#
+# due_periods   When actions are due. late_from is the moment an unfinished action in the period becomes "Late".
+#               The page works that out from the visitor's date, so nothing has to be changed by hand.
+#               If the plan has no timelines, leave due_periods out, and leave due out of every action. The page then says so.
+# areas         The sections. Every action names one of them.
+# status        One of the ids in statuses.yml.
+# last_checked  Change this whenever the statuses are checked again.
+
+intro: Council approved the [Integrated Mobility Plan](https://www.getinvolvedburlington.ca/imp) in November 2023. It lists 24 plans, guidelines and programs for the City to prepare. It gives time ranges instead of exact dates, so the due dates here are approximate.
+last_checked: December 23, 2026
+due_periods:
+  - id: by-2028
+    label: Due by late 2028
+    due: By late 2028
+    late_from: '2029-01-01T00:00:00-05:00'
+  - id: 2029-to-2033
+    label: Due 2029 to 2033
+    due: 2029 to 2033
+    late_from: '2034-01-01T00:00:00-05:00'
+areas:
+  - id: walking-and-biking
+    name: Walking and Biking
+    icon: walking-plan
+  - id: transit
+    name: Transit
+    icon: transit-plan
+  - id: street-design
+    name: Safe Street Design
+    icon: vision-zero
+  - id: traffic-and-parking
+    name: Traffic and Parking
+    icon: signals
+  - id: planning-and-fairness
+    name: Planning and Fairness
+    icon: equity
+actions:
+  - id: vision-zero
+    title: Create a Vision Zero Road Safety Program
+    area: street-design
+    due: by-2028
+    status: under-way
+    why: In April 2026, Council told staff to write a Vision Zero action plan. It is due by the end of 2027, after earlier targets of June 2026 and January 2027. We did not find a Council vote formally adopting Vision Zero.
+    sources:
+      - title: Council decisions, April 21, 2026
+        url: https://www.burlington.ca/news-and-notices/posts/media-releases/april-21-2026-council-decision-highlights-and-updates
+      - title: Proposed 2027 budget, page 170
+        url: https://www.getinvolvedburlington.ca/52835/widgets/223702/documents/175981/download#page=170
+      - title: Approved 2025 budget, page 175
+        url: https://www.burlington.ca/media/ty3pebqa/2025-approved-budget-book-00-complete.pdf#page=175
+    asks: Formally adopt a Vision Zero approach to planning, designing and running streets, and write an action plan.
+    owner: Traffic Operations, City of Burlington
+    plan_name: Vision Zero Program
+    page: 149
+  - id: transit-plan
+    title: Plan the Next Five Years of Transit
+    area: transit
+    due: by-2028
+    status: under-way
+    why: The City is working on a transit strategic plan for 2027 to 2032. The target for a Council vote is June 2027. Earlier targets were in 2026.
+    sources:
+      - title: Proposed 2027 budget, page 155
+        url: https://www.getinvolvedburlington.ca/52835/widgets/223702/documents/175981/download#page=155
+      - title: City page for the transit strategic plan
+        url: https://www.getinvolvedburlington.ca/btstrategicplan
+    asks: Set five-year transit strategies, ridership projections, and what is needed for buses, staff, infrastructure and funding.
+    owner: City of Burlington. The plan doesn't name a department.
+    plan_name: Five-Year Transit Business Plan Update
+    page: 148
+  - id: signals
+    title: Manage Traffic Signals and Congestion
+    area: traffic-and-parking
+    due: by-2028
+    status: under-way
+    why: The City has tested signals that give buses priority on Fairview Street. A congestion strategy is proposed for 2027 to 2028, but it still needs Council approval and funding.
+    sources:
+      - title: Proposed 2027 budget, page 170
+        url: https://www.getinvolvedburlington.ca/52835/widgets/223702/documents/175981/download#page=170
+      - title: Proposed 2027 budget, page 154
+        url: https://www.getinvolvedburlington.ca/52835/widgets/223702/documents/175981/download#page=154
+    asks: Write an action plan covering traffic signals, transit priority and data collection.
+    owner: Traffic Operations, City of Burlington
+    plan_name: Transportation System Management Program
+    page: 149
+  - id: complete-streets
+    title: Set Design Guidelines for Complete Streets
+    area: street-design
+    due: by-2028
+    status: under-way
+    why: A 2024 staff report says early work on the guidelines had begun. It gives no finish date. The guidelines are not in the budgets we checked.
+    sources:
+      - title: 2024 staff report EICS-05-24, page 3
+        url: https://burlingtonpublishing.escribemeetings.com/filestream.ashx?DocumentId=78465
+    asks: Prepare design guidelines for complete streets.
+    owner: City of Burlington. The plan doesn't name a department.
+    plan_name: Complete Streets Design Guidelines
+    page: 148
+  - id: parking-plan
+    title: Write a Parking Master Plan
+    area: traffic-and-parking
+    due: by-2028
+    status: partly-done
+    why: Council approved a Downtown Parking Plan on March 10, 2026. It covers downtown only. We found no city-wide plan.
+    sources:
+      - title: Council decisions, March 10, 2026
+        url: https://www.burlington.ca/news-and-notices/posts/media-releases/march-10-2026-council-decision-highlights-and-updates
+      - title: Proposed 2027 budget, page 170
+        url: https://www.getinvolvedburlington.ca/52835/widgets/223702/documents/175981/download#page=170
+    asks: Prepare a parking master plan. The plan is not clear on whether this means the whole city or only downtown. We read it as city-wide.
+    owner: City of Burlington. The plan doesn't name a department.
+    plan_name: Parking Master Plan
+    page: 148
+  - id: parking-program
+    title: Manage Parking Supply Across the City
+    area: traffic-and-parking
+    due: by-2028
+    status: partly-done
+    why: The downtown plan is approved. The proposed 2027 budget adds a temporary project manager and a parking market study. We found no city-wide action plan.
+    sources:
+      - title: Council decisions, March 10, 2026
+        url: https://www.burlington.ca/news-and-notices/posts/media-releases/march-10-2026-council-decision-highlights-and-updates
+      - title: Proposed 2027 budget, page 170
+        url: https://www.getinvolvedburlington.ca/52835/widgets/223702/documents/175981/download#page=170
+      - title: Proposed 2027 budget, page 506
+        url: https://www.getinvolvedburlington.ca/52835/widgets/223702/documents/175981/download#page=506
+    asks: Write an action plan to manage parking supply, and review parking supply and bylaws.
+    owner: City of Burlington. The plan doesn't name a department.
+    plan_name: Strategic Parking Management Program
+    page: 149
+  - id: active-transportation
+    title: Close Gaps in Walking and Cycling Routes
+    area: walking-and-biking
+    due: by-2028
+    status: not-funded
+    why: The program is not set up yet. Its target moved from December 2025 to December 2026. The proposed 2027 budget moves it to December 2027 and says it depends on securing future staff.
+    unfunded_positions:
+      before: The proposed 2027 budget lists these four full-time Transportation positions as requested but left out. Council has not approved that budget yet.
+      positions:
+        - 1 Supervisor
+        - 1 Planning Technologist
+        - 1 Project Coordinator
+        - 1 Project Manager
+      after: The budget does not say what these positions would do, so we can’t say whether any of them are for this program.
+    sources:
+      - title: Approved 2025 budget, page 175
+        url: https://www.burlington.ca/media/ty3pebqa/2025-approved-budget-book-00-complete.pdf#page=175
+      - title: Approved 2026 budget, page 147
+        url: https://www.burlington.ca/media/5kel1rzo/2026-approved-budget-book-00-complete.pdf#page=147
+      - title: Proposed 2027 budget, page 170
+        url: https://www.getinvolvedburlington.ca/52835/widgets/223702/documents/175981/download#page=170
+      - title: Proposed 2027 budget, page 272
+        url: https://www.getinvolvedburlington.ca/52835/widgets/223702/documents/175981/download#page=272
+    asks: Write an action plan for walking and cycling projects outside the main networks, and for closing gaps.
+    owner: City of Burlington. The plan doesn't name a department.
+    plan_name: Active Transportation Program
+    page: 149
+  - id: long-range-planning
+    title: Coordinate Long-Range Transportation Planning
+    area: planning-and-fairness
+    due: by-2028
+    status: ongoing
+    why: Long-range work continues, such as the Lakeshore study, with a target of June 2028. We found no action plan for the program itself.
+    sources:
+      - title: Proposed 2027 budget, page 169
+        url: https://www.getinvolvedburlington.ca/52835/widgets/223702/documents/175981/download#page=169
+      - title: Proposed 2027 budget, page 170
+        url: https://www.getinvolvedburlington.ca/52835/widgets/223702/documents/175981/download#page=170
+    asks: Write an action plan that includes a pedestrian plan, a winter cycling network and a public dashboard of results.
+    owner: City of Burlington. The plan doesn't name a department.
+    plan_name: Strategic Transportation Planning Program
+    page: 149
+  - id: walking-plan
+    title: Write a City-Wide Walking Plan
+    area: walking-and-biking
+    due: by-2028
+    status: no-evidence
+    why: We found no sign that this plan has been started or published. The City's page says only that 2021 public feedback will be considered when it is developed.
+    sources:
+      - title: City page for the Integrated Mobility Plan
+        url: https://www.getinvolvedburlington.ca/imp
+    asks: Set out how the City will build a complete, connected walking network, with safety programs and a pedestrian charter.
+    owner: City of Burlington. The plan doesn't name a department.
+    plan_name: Pedestrian Master Plan
+    page: 148
+  - id: goods-movement
+    title: Plan for Trucks and Deliveries
+    area: traffic-and-parking
+    due: by-2028
+    status: no-evidence
+    why: We found no goods movement or truck route study.
+    sources: []
+    asks: Prepare a goods movement plan or strategy.
+    owner: Strategic Transportation Planning Program, City of Burlington
+    plan_name: Goods Movement Master Plan / Strategy
+    page: 148
+  - id: bus-service
+    title: Set Guidelines for Bus Service
+    area: transit
+    due: by-2028
+    status: no-evidence
+    why: We found no guidelines. They may become part of the new transit plan, but we could not confirm that.
+    sources:
+      - title: City page for the transit strategic plan
+        url: https://www.getinvolvedburlington.ca/btstrategicplan
+    asks: Prepare transit service guidelines.
+    owner: City of Burlington. The plan doesn't name a department.
+    plan_name: Transit Service Guidelines
+    page: 148
+  - id: impact-studies
+    title: Set Guidelines for Studying Traffic From New Development
+    area: planning-and-fairness
+    due: by-2028
+    status: no-evidence
+    why: We found no Burlington guidelines.
+    sources: []
+    asks: Prepare guidelines for transportation impact studies.
+    owner: City of Burlington. The plan doesn't name a department.
+    plan_name: Transportation Impact Study Guidelines
+    page: 148
+  - id: level-of-service
+    title: Set Guidelines for Measuring How Well Streets Work for Everyone
+    area: street-design
+    due: by-2028
+    status: no-evidence
+    why: We found no guidelines.
+    sources: []
+    asks: Prepare guidelines for measuring service for every way of travelling, not only driving.
+    owner: Strategic Transportation Planning Program, City of Burlington
+    plan_name: Multimodal Level of Service Guidelines
+    page: 148
+  - id: walking-design-manual
+    title: Write a Design Manual for Walking Areas
+    area: walking-and-biking
+    due: by-2028
+    status: no-evidence
+    why: We found no design manual.
+    sources: []
+    asks: Prepare a design manual for the pedestrian priority network, which covers downtown, intensification corridors and mixed-use areas.
+    owner: City of Burlington. The plan doesn't name a department.
+    plan_name: Pedestrian Priority Network Design Manual
+    page: 148
+  - id: road-rebuilds
+    title: Set a Guideline for Walking Needs When Roads Are Rebuilt
+    area: walking-and-biking
+    due: by-2028
+    status: no-evidence
+    why: We found no new guideline.
+    sources: []
+    asks: Prepare a guideline for assessing walking infrastructure during road renewal and reconstruction.
+    owner: City of Burlington. The plan doesn't name a department.
+    plan_name: Pedestrian Infrastructure Assessment Guideline for Renewal and Reconstruction Projects
+    page: 148
+  - id: quick-cycling-routes
+    title: Find Cycling Routes That Can Be Built Quickly
+    area: walking-and-biking
+    due: by-2028
+    status: no-evidence
+    why: We found no study.
+    sources: []
+    asks: Identify connected cycling routes that can be built quickly without major changes to the street.
+    owner: City of Burlington. The plan doesn't name a department.
+    plan_name: Rapid Deployment Study for the Spine Cycling Network
+    page: 148
+  - id: travel-choices
+    title: Make It Easier to Get Around Without Driving
+    area: planning-and-fairness
+    due: by-2028
+    status: no-evidence
+    why: The 2025 budget listed a plan for December 2026. It does not appear in the 2026 or 2027 lists.
+    sources:
+      - title: Approved 2025 budget, page 175
+        url: https://www.burlington.ca/media/ty3pebqa/2025-approved-budget-book-00-complete.pdf#page=175
+      - title: Approved 2026 budget, page 147
+        url: https://www.burlington.ca/media/5kel1rzo/2026-approved-budget-book-00-complete.pdf#page=147
+      - title: Proposed 2027 budget, page 170
+        url: https://www.getinvolvedburlington.ca/52835/widgets/223702/documents/175981/download#page=170
+    asks: Write a strategy and action plan, plus a plan for micro-mobility.
+    owner: City of Burlington. The plan doesn't name a department.
+    plan_name: Transportation Demand Management Program
+    page: 149
+  - id: plan-update
+    title: Update the Mobility Plan Itself
+    area: planning-and-fairness
+    due: 2029-to-2033
+    status: budgeted
+    why: The proposed 2027 budget sets aside $250,000 starting in 2030. The 2026 budget had it starting in 2028.
+    sources:
+      - title: Proposed 2027 budget, page 540
+        url: https://www.getinvolvedburlington.ca/52835/widgets/223702/documents/175981/download#page=540
+      - title: Approved 2026 budget, page 424
+        url: https://www.burlington.ca/media/5kel1rzo/2026-approved-budget-book-00-complete.pdf#page=424
+    asks: Update the Integrated Mobility Plan.
+    owner: City of Burlington. The plan doesn't name a department.
+    plan_name: Integrated Mobility Plan Update
+    page: 148
+  - id: cycling-plan
+    title: Update the Cycling Plan
+    area: walking-and-biking
+    due: 2029-to-2033
+    status: no-evidence
+    why: We found no update. The current cycling plan is from 2021, before the mobility plan was approved.
+    sources:
+      - title: City page for the Integrated Mobility Plan
+        url: https://www.getinvolvedburlington.ca/imp
+    asks: Update the cycling plan.
+    owner: City of Burlington. The plan doesn't name a department.
+    plan_name: Cycling Plan Update
+    page: 148
+  - id: rural-plan
+    title: Update the Rural Walking and Cycling Plan
+    area: walking-and-biking
+    due: 2029-to-2033
+    status: no-evidence
+    why: We found no update. The current rural plan is from November 2022, before the mobility plan was approved.
+    sources: []
+    asks: Update the rural active transportation plan.
+    owner: City of Burlington. The plan doesn't name a department.
+    plan_name: Rural Active Transportation Plan Update
+    page: 148
+  - id: electric-mobility
+    title: Update the Electric Mobility Strategy
+    area: traffic-and-parking
+    due: 2029-to-2033
+    status: no-evidence
+    why: We found no update to the strategy. We did find related work on electric vehicle charging.
+    sources:
+      - title: Proposed 2027 budget, page 168
+        url: https://www.getinvolvedburlington.ca/52835/widgets/223702/documents/175981/download#page=168
+    asks: Review and update the strategy at regular intervals.
+    owner: City of Burlington. The plan doesn't name a department.
+    plan_name: Electric Mobility Strategy Update
+    page: 148
+  - id: flex-zones
+    title: Set Guidelines for Flexible Street Space
+    area: street-design
+    due: 2029-to-2033
+    status: no-evidence
+    why: We found no guidelines.
+    sources: []
+    asks: Prepare guidelines for managing flex zones, including which curbside uses come first. A flex zone is a strip along the street where the use can change, such as parking, a grassy boulevard or benches.
+    owner: City of Burlington. The plan doesn't name a department.
+    plan_name: Flex Zone Management Guidelines
+    page: 148
+  - id: downtown-streets
+    title: Update Downtown Street Design Guidelines
+    area: street-design
+    due: 2029-to-2033
+    status: no-evidence
+    why: We found no update. The 2019 guidelines still apply, and the budget pays only for streetscape construction.
+    sources:
+      - title: Approved 2026 budget, page 456
+        url: https://www.burlington.ca/media/5kel1rzo/2026-approved-budget-book-00-complete.pdf#page=456
+    asks: Update the downtown streetscape guidelines.
+    owner: City of Burlington. The plan doesn't name a department.
+    plan_name: Downtown Streetscape Guideline Update
+    page: 148
+  - id: equity
+    title: Set Guidelines for Fair Transportation
+    area: planning-and-fairness
+    due: 2029-to-2033
+    status: no-evidence
+    why: We found no guidelines.
+    sources: []
+    asks: Prepare equity guidelines for planning, designing and running transportation.
+    owner: City of Burlington. The plan doesn't name a department.
+    plan_name: Transportation Equity Guidelines
+    page: 148
